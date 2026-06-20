@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>二维码生成器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="workspace" aria-labelledby="title">
+      <h1 id="title">二维码生成器</h1>
+      <p class="intro">输入网址，立即生成可下载的二维码图片。</p>
+
+      <form id="qrForm">
+        <label for="urlInput">网址</label>
+        <div class="input-row">
+          <input
+            id="urlInput"
+            type="url"
+            inputmode="url"
+            autocomplete="url"
+            placeholder="https://example.com"
+            required
+          >
+          <button type="submit">生成</button>
+        </div>
+        <p id="message" class="hint">支持 http、https，也可以输入不带协议的网址。</p>
+      </form>
+
+      <div class="style-panel" aria-label="二维码样式">
+        <div class="field">
+          <label for="moduleStyle">样式</label>
+          <select id="moduleStyle">
+            <option value="square">经典方块</option>
+            <option value="rounded">圆角方块</option>
+            <option value="dots">圆点</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qrSize">尺寸</label>
+          <select id="qrSize">
+            <option value="720">720 px</option>
+            <option value="900" selected>900 px</option>
+            <option value="1200">1200 px</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="darkColor">前景色</label>
+          <div class="color-control">
+            <input id="darkColor" type="color" value="#111827">
+            <button class="picker-btn" type="button" data-color-target="darkColor" aria-label="吸取前景色">取色</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="lightColor">背景色</label>
+          <div class="color-control">
+            <input id="lightColor" type="color" value="#ffffff">
+            <button class="picker-btn" type="button" data-color-target="lightColor" aria-label="吸取背景色">取色</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="downloadBtn" class="secondary" type="button" disabled>下载 PNG</button>
+        <button id="clearBtn" class="secondary" type="button">清空</button>
+      </div>
+    </section>
+
+    <aside class="preview" aria-label="二维码预览">
+      <div class="qr-frame" id="qrFrame">
+        <p class="empty" id="emptyState">二维码会显示在这里</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="src/qr-encoder.js"></script>
+  <script src="src/qr-renderer.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
